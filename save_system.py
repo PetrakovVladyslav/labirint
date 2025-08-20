@@ -8,32 +8,20 @@ class SaveSystem:
         self.save_file = "game_save.json"
 
     def save_game(self, current_node, last_node):
-        try:
-            data = {
-                "current": current_node,
-                "last": last_node
-            }
-            with open(self.save_file, 'w') as f:
-                json.dump(data, f)
-            return True
-        except:
-            return False
+        data = {
+            "current": current_node,
+            "last": last_node
+        }
+        with open(self.save_file, 'w') as f:
+            json.dump(data, f)
 
     def load_game(self):
-        try:
-            with open(self.save_file, 'r') as f:
-                return json.load(f)
-        except:
-            return None
+        with open(self.save_file, 'r') as f:
+            return json.load(f)
 
     def has_save(self):
-        try:
-            return Path(self.save_file).exists()
-        except:
-            return False
+        return Path(self.save_file).exists()
+
 
     def delete_save(self):
-        try:
             Path(self.save_file).unlink()
-        except:
-            pass
